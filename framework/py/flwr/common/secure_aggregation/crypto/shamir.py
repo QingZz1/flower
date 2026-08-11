@@ -18,8 +18,22 @@
 import os
 from concurrent.futures import ThreadPoolExecutor
 
-from Crypto.Protocol.SecretSharing import Shamir
-from Crypto.Util.Padding import pad, unpad
+from cryptography.hazmat.primitives import padding
+
+try:
+    from Crypto.Protocol.SecretSharing import Shamir
+except ModuleNotFoundError:  # pragma: no cover
+    Shamir = None
+
+
+def pad(data: bytes, block_size: int) -> bytes:
+    padder = padding.PKCS7(block_size * 8).padder()
+    return padder.update(data) + padder.finalize()
+
+
+def unpad(data: bytes, block_size: int) -> bytes:
+    unpadder = padding.PKCS7(block_size * 8).unpadder()
+    return unpadder.update(data) + unpadder.finalize()
 
 
 def create_shares(secret: bytes, threshold: int, num: int) -> list[bytes]:
@@ -58,6 +72,8 @@ def _shamir_split(threshold: int, num: int, chunk: bytes) -> list[tuple[int, byt
 
     Each share is a tuple (index, share_bytes), where share_bytes is 16 bytes long.
     """
+    if Shamir is None:
+        raise ModuleNotFoundError("No module named 'Crypto'")
     return Shamir.split(threshold, num, chunk, ssss=False)
 
 
@@ -94,4 +110,6 @@ def combine_shares(share_list: list[bytes]) -> bytes:
 
 def _shamir_combine(shares: list[tuple[int, bytes]]) -> bytes:
     """Reconstruct a chunk from shares using Shamir's secret sharing."""
+    if Shamir is None:
+        raise ModuleNotFoundError("No module named 'Crypto'")
     return Shamir.combine(shares, ssss=False)
