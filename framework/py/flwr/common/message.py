@@ -158,8 +158,10 @@ class Message(InflatableObject):
 
         # Set metadata directly (This is for internal use only)
         if metadata is not None:
-            # When metadata is set, all other arguments must be None,
-            # except `content`, `error`, or `content_or_error`
+            # When metadata is set, all other arguments must be None.
+            # `content`/`error` are allowed so callers can construct a Message
+            # from existing metadata and payload without going through the public
+            # constructor signatures.
             if any(
                 x is not None
                 for x in [dst_node_id, message_type, ttl, group_id, reply_to]
