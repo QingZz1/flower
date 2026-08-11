@@ -59,7 +59,7 @@ object FlowerIntelligence {
    */
   suspend fun chat(input: String, maybeOptions: ChatOptions? = null): Result<Message> =
     withContext(Dispatchers.Default) {
-      var selectedEngine = engine
+      val selectedEngine = engine
 
       maybeOptions?.let { options ->
         if (options.forceLocal && options.forceRemote) {
@@ -67,7 +67,6 @@ object FlowerIntelligence {
             Failure(FailureCode.ConfigError, "Cannot set both forceRemote and forceLocal to true")
           )
         }
-        selectedEngine = remoteEngine
       }
 
       val messages = listOf(Message(role = "user", content = input))
