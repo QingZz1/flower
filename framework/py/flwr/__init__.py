@@ -17,7 +17,12 @@
 
 from flwr.common.version import package_version as _package_version
 
-from . import client, common, server, simulation
+from . import common
+
+try:
+    from . import client, server, simulation
+except ModuleNotFoundError:
+    client = server = simulation = None
 
 __all__ = [
     "client",
