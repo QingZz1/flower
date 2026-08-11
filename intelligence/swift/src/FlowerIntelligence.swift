@@ -94,7 +94,8 @@ public class FlowerIntelligence {
         maxCompletionTokens: maybeOptions?.maxCompletionTokens,
         stream: maybeOptions?.stream ?? false,
         onStreamEvent: maybeOptions?.onStreamEvent,
-        tools: maybeOptions?.tools
+        tools: maybeOptions?.tools,
+        encrypt: maybeOptions?.encrypt
       )
       return .success(result)
     } catch {
@@ -147,7 +148,8 @@ public class FlowerIntelligence {
         maxCompletionTokens: chatOptions.maxCompletionTokens,
         stream: chatOptions.stream,
         onStreamEvent: chatOptions.onStreamEvent,
-        tools: chatOptions.tools
+        tools: chatOptions.tools,
+        encrypt: chatOptions.encrypt
       )
       return .success(result)
     } catch {
