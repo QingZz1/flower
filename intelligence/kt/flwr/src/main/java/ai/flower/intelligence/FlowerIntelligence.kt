@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
  */
 object FlowerIntelligence {
   internal var remoteEngine = RemoteEngine()
-  private var remoteHandoff: Boolean = true
+  var remoteHandoff: Boolean = false
 
   /**
    * API key for FlowerIntelligence.
