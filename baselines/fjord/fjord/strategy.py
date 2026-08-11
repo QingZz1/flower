@@ -212,9 +212,7 @@ class FjORDFedAVG(FedAvg):
         Logger.get().info(f"\t - p_max values: {p_max_values_str}")
 
         # all clients start with the same model
-        for _, fit_res in results:
-            original_parameters = fit_res.metrics["original_parameters"]
-            break
+        original_parameters = weights_results[0][0]
 
         training_losses_str = ", ".join(
             [str(fit_res.metrics["loss"]) for _, fit_res in results]
