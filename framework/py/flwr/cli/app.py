@@ -35,7 +35,6 @@ app = typer.Typer(
         bold=True,
     ),
     no_args_is_help=True,
-    context_settings={"help_option_names": ["-h", "--help"]},
 )
 
 app.command()(new)
