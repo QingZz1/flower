@@ -12,6 +12,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 # ==============================================================================
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from flwr.common import Context, Message, Record
+from flwr.common.typing import DTypeLike
+
+if TYPE_CHECKING:
+    from numpy.typing import DTypeLike as NDArrayDTypeLike
+else:
+    NDArrayDTypeLike = Any
+
+from numpy.typing import DTypeLike as NDArrayDTypeLike
+
+from flwr.common.typing import DTypeLike
+# ==============================================================================
 """Array."""
 
 
