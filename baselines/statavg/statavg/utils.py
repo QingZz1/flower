@@ -20,6 +20,24 @@ def evaluation_metrics(y_true, classes, predicted_test):
     true_p = np.diag(cnf_matrix)
     true_n = cnf_matrix.sum() - (false_p + false_n + true_p)
 
+    cnf_matrix = confusion_matrix(y_true, classes)
+
+    false_p = cnf_matrix.sum(axis=0) - np.diag(cnf_matrix)
+    false_n = cnf_matrix.sum(axis=1) - np.diag(cnf_matrix)
+    true_p = np.diag(cnf_matrix)
+    true_n = cnf_matrix.sum() - (false_p + false_n + true_p)
+    
+    # Normalize
+    false_p = false_p / (false_p + true_p)
+    false_n = false_n / (false_n + true_n)
+    
+    # Convert to percentage
+    false_p = false_p * 100
+    false_n = false_n * 100
+    
+    print(f"False Positive: {false_p}")
+    print(f"False Negative: {false_n}")
+
     false_p = false_p.astype(float)
     false_n = false_n.astype(float)
     true_p = true_p.astype(float)
