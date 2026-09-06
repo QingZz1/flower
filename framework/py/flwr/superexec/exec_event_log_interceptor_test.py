@@ -95,7 +95,8 @@ class TestExecEventLogInterceptor(unittest.TestCase):
         # Because shared_account_info.get() is read-only, we need to set the account info
         # and store the token to reset it after the test.
         self.expected_account_info = AccountInfo(
-            flwr_aid="flwr_aid", account_name="account_name"
+            flwr_aid="flwr_aid",
+            account_name="account_name",
         )
         self.token = shared_account_info.set(self.expected_account_info)
 
